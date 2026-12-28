@@ -74,30 +74,12 @@ body::after {
     radial-gradient(300px 220px at 50% 0%, var(--nb-mesh-4), transparent 70%);
 }
 
-// Tooth, grain, fibres and edge shading, fixed to the viewport.
+// Edge shading, fixed to the viewport.
 .paper-fx {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-}
-
-.paper-tooth {
-  opacity: var(--nb-tooth);
-  mix-blend-mode: var(--nb-blend);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5' seed='7' stitchTiles='stitch' result='n'/><feDiffuseLighting in='n' lighting-color='%23ffffff' surfaceScale='2.2'><feDistantLight azimuth='50' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
-}
-
-.paper-grain {
-  opacity: var(--nb-grain);
-  mix-blend-mode: var(--nb-blend);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .22  0 0 0 0 .27  0 0 0 0 .26  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-.paper-fibers {
-  opacity: var(--nb-fibers);
-  mix-blend-mode: var(--nb-blend);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.02 .35' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .3  0 0 0 0 .3  9 0 0 0 -6.6'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
 }
 
 .paper-vignette {
@@ -190,7 +172,42 @@ body::after {
   background-color: var(--global-card-bg-color);
 }
 
+// ----------------------------------------------------------- scroll progress
+
+// Theme color on the left, fire orange at the right edge of the window.
+// "fixed" spreads the gradient over the whole window, so the bar turns orange
+// only as it gets near the end of the page.
+// Keep the two selectors in separate rules: a browser drops a whole rule when
+// it does not know one of its selectors.
+@mixin nb-progress-fill {
+  background: linear-gradient(90deg, var(--global-theme-color), #dd3f14) fixed;
+}
+
+progress::-webkit-progress-value {
+  @include nb-progress-fill;
+}
+
+progress::-moz-progress-bar {
+  @include nb-progress-fill;
+}
+
+// Fire orange word inside a heading.
+.nb-fire {
+  color: #dd3f14;
+}
+
 // -------------------------------------------------------------------- footer
+
+// Short pages (contact, news, 404): push the footer to the bottom of the window.
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  > footer.sticky-bottom {
+    margin-top: auto !important; // beats the .mt-5 utility on the element
+  }
+}
 
 footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
@@ -349,7 +366,7 @@ body.layout-landing > .container[role="main"] {
       border-radius: 16px;
       border: 1px solid var(--nb-frame);
       box-shadow:
-        16px 20px 0 -2px var(--nb-teal),
+        16px 20px 0 -2px #dd3f14,
         0 30px 60px -20px var(--nb-shadow);
     }
   }
@@ -520,7 +537,7 @@ body.layout-landing > .container[role="main"] {
 
   .nb-hero .shot img {
     box-shadow:
-      9px 11px 0 -2px var(--nb-teal),
+      9px 11px 0 -2px #dd3f14,
       0 20px 40px -20px var(--nb-shadow);
   }
 
